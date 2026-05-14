@@ -1,0 +1,74 @@
+{
+  "variables": {
+    "applicationId": "e9fdb985-9173-4e01-9d73-ac2d60d1dc8e",
+    "entityTypeId": "b6a43e15-cb28-4e2d-9a3d-a0d5e88d47ff",
+    "lambdaId": "2f4b52b0-db32-4c49-8c31-bcb6f6e95a25",
+    "apiKey": "demo-api-key-do-not-use-in-production"
+  },
+  "apiKeys": [
+    {
+      "key": "#{apiKey}",
+      "description": "Demo Master API Key"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "/api/lambda",
+      "headers": { "Authorization": "#{apiKey}" },
+      "body": {
+        "lambda": {
+          "id": "#{lambdaId}",
+          "name": "JWT Age and Name Populate",
+          "type": "JWTPopulate",
+          "enabled": true,
+          "body": "function populate(jwt, user, registration) {\n  jwt.age = user.data && user.data.age ? user.data.age : null;\n  jwt.fullName = user.fullName;\n}"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/api/application",
+      "headers": { "Authorization": "#{apiKey}" },
+      "body": {
+        "application": {
+          "id": "#{applicationId}",
+          "name": "auth-demo",
+          "oauthConfiguration": {
+            "authorizedRedirectURLs": [
+              "http://localhost:3000/oauth-callback"
+            ],
+            "authorizedOriginURLs": [
+              "http://localhost:3000"
+            ],
+            "logoutURL": "http://localhost:3000/",
+            "enabledGrants": ["authorization_code", "refresh_token"],
+            "generateRefreshTokens": true,
+            "requireClientAuthentication": true,
+            "clientAuthenticationPolicy": "Required"
+          },
+          "lambdaConfiguration": {
+            "accessTokenPopulateId": "#{lambdaId}",
+            "idTokenPopulateId": "#{lambdaId}"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/api/entity/type",
+      "headers": { "Authorization": "#{apiKey}" },
+      "body": {
+        "entityType": {
+          "id": "#{entityTypeId}",
+          "name": "AI Agent",
+          "jwtConfiguration": {
+            "enabled": true,
+            "timeToLiveInSeconds": 3600,
+            "accessTokenKeyId": "092dbedc-30af-4149-9c61-b578f2c72f59"
+          }
+        }
+      }
+    }
+  ]
+}

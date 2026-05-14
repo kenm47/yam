@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YAM Auth Demo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 48px 40px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+    .logo { font-size: 3rem; margin-bottom: 12px; }
+    h1 { font-size: 1.75rem; font-weight: 700; color: #f1f5f9; margin-bottom: 8px; }
+    .subtitle { color: #94a3b8; margin-bottom: 36px; font-size: 0.95rem; }
+    .btn {
+      display: inline-block;
+      background: #6366f1;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.2s;
+      width: 100%;
+    }
+    .btn:hover { background: #4f46e5; }
+    .agents-link {
+      display: block;
+      margin-top: 20px;
+      color: #64748b;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .agents-link:hover { color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">🍠</div>
+    <h1>YAM Auth Demo</h1>
+    <p class="subtitle">Sign in to discover your age (and let us guess it too).</p>
+    <a href="/login" class="btn">Sign in with FusionAuth</a>
+    <a href="/agents" class="agents-link">View agent logins &rarr;</a>
+  </div>
+</body>
+</html>

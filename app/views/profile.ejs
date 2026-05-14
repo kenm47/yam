@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — YAM Auth Demo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #6366f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; color: #f1f5f9; }
+    .email { color: #64748b; font-size: 0.85rem; margin-top: 2px; }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #f1f5f9;
+      line-height: 1;
+    }
+    .stat-value.guess { color: #f59e0b; }
+    .verdict {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+      font-size: 0.9rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .verdict strong { color: #f1f5f9; }
+    .logout {
+      display: block;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .logout:hover { color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="avatar"><%= user.name.charAt(0).toUpperCase() %></div>
+      <div>
+        <h1>Welcome, <%= user.name %>!</h1>
+        <div class="email"><%= user.email %></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Your actual age</div>
+        <div class="stat-value"><%= user.age !== null ? user.age : '?' %></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Our guess</div>
+        <div class="stat-value guess"><%= user.guessedAge %></div>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <% const diff = user.age !== null ? Math.abs(user.age - user.guessedAge) : null; %>
+      <% if (diff === null) { %>
+        We have no idea how old you are. Mystery human detected.
+      <% } else if (diff === 0) { %>
+        We guessed exactly right! <strong>Impossible.</strong>
+      <% } else if (diff <= 2) { %>
+        We were only <strong><%= diff %> year<%= diff === 1 ? '' : 's' %></strong> off. Spooky.
+      <% } else if (diff <= 7) { %>
+        We missed by <strong><%= diff %> years</strong>. Pretty close, honestly.
+      <% } else { %>
+        Off by <strong><%= diff %> years</strong>. We are terrible at this.
+      <% } %>
+    </div>
+
+    <a href="/logout" class="logout">Sign out</a>
+  </div>
+</body>
+</html>

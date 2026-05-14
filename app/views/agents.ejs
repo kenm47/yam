@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agents — YAM Auth Demo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 40px 16px;
+    }
+    .container { max-width: 640px; margin: 0 auto; }
+    .back { color: #64748b; font-size: 0.85rem; text-decoration: none; display: inline-block; margin-bottom: 24px; }
+    .back:hover { color: #94a3b8; }
+    h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { color: #64748b; font-size: 0.9rem; margin-bottom: 28px; }
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .agent-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.15s;
+    }
+    .agent-btn:hover, .agent-btn.active { border-color: #6366f1; }
+    .agent-btn form { margin: 0; }
+    .agent-btn button {
+      background: none;
+      border: none;
+      color: #e2e8f0;
+      padding: 16px;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .agent-icon { font-size: 1.5rem; display: block; margin-bottom: 6px; }
+    .agent-sub { font-size: 0.75rem; color: #64748b; font-weight: 400; display: block; }
+    .result-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .result-card h2 { font-size: 1.1rem; margin-bottom: 16px; }
+    .field { margin-bottom: 12px; }
+    .field-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin-bottom: 3px; }
+    .field-value { font-size: 0.95rem; color: #f1f5f9; }
+    .ttl { color: #22c55e; font-weight: 700; }
+    .token-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 0.72rem;
+      word-break: break-all;
+      color: #94a3b8;
+      margin-top: 4px;
+      max-height: 100px;
+      overflow-y: auto;
+    }
+    .error {
+      background: #450a0a;
+      border: 1px solid #7f1d1d;
+      border-radius: 8px;
+      padding: 16px;
+      color: #fca5a5;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back">&larr; Back to login</a>
+    <h1>Agent Authentication</h1>
+    <p class="subtitle">Each agent authenticates via OAuth2 Client Credentials (machine-to-machine).</p>
+
+    <div class="agent-grid">
+      <% agents.forEach(name => { %>
+        <div class="agent-btn <%= (typeof active !== 'undefined' && active === name) ? 'active' : '' %>">
+          <form method="POST" action="/agents/<%= name %>/token">
+            <button type="submit">
+              <span class="agent-icon">🤖</span>
+              <%= name %>
+              <span class="agent-sub">Get token</span>
+            </button>
+          </form>
+        </div>
+      <% }) %>
+    </div>
+
+    <% if (error) { %>
+      <div class="error"><%= error %></div>
+    <% } %>
+
+    <% if (result) { %>
+      <div class="result-card">
+        <h2>🤖 <%= result.agentName %> authenticated</h2>
+        <div class="field">
+          <div class="field-label">Subject (entity ID)</div>
+          <div class="field-value"><%= result.subject %></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Issued at</div>
+          <div class="field-value"><%= result.issuedAt %></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Expires at</div>
+          <div class="field-value"><%= result.expiresAt %></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Time to live</div>
+          <div class="field-value ttl"><%= result.ttlSeconds %>s</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Scopes</div>
+          <div class="field-value"><%= result.scopes %></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Raw access token</div>
+          <div class="token-box"><%= result.rawToken %></div>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
